@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cellface mockups</title>
+<meta name="claude:search" content="Mockup of a round smartwatch face where the time is written by human fibroblast cells in a flat brightfield microscope style. An animated round watch shows varied spindle-shaped cells crawling into seven-segment digits each minute, a rounded cell dividing at each hour, and cells shuffling when the watch is tapped. Cells have long thin extensions and frayed tips, with optional colour stains for nuclei, cell bodies and mitochondria chosen in a settings panel. Includes strips of cell variety, migration stages and division stages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#151515,#ececec);--mut:light-dark(#5a5a5a,#a8a8a8);--line:light-dark(#e3e3e3,#2b2b2b);--acc:#1f6fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px;align-items:center}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 14px;font-weight:700}
+h2{font-size:26px;line-height:1.15;margin:0 0 18px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{color:var(--mut);font-size:17px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;align-items:center}
+
+.cfg{margin-top:24px;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.cfg h3{margin:0 0 6px;font-size:18px}.cfg h3 small{font-weight:400;color:var(--mut);font-size:14px;margin-left:6px}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:2px 4px;padding:4px 0}
+.row b{width:120px;font-weight:600}
+.opt{position:relative;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{width:32px;height:32px;border-radius:50%;border:1px solid #0004;display:block}
+.opt span.off{background:linear-gradient(135deg,#aaa 45%,#d33 45% 55%,#aaa 55%)}
+.opt input:checked+span{outline:3px solid var(--ink);outline-offset:2px}
+.opt input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.pre{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.pre span{color:var(--mut);font-size:14px;margin-right:4px}
+button.sm{min-height:36px;padding:0 14px;font-size:14px}
+#cfgname{color:var(--mut);font-size:14px;margin-top:6px}
+select{font:600 15px/1 "Instrument Sans",system-ui,sans-serif;background:transparent;color:var(--ink);border:0;padding:4px;min-height:36px}
+button,.tg{min-height:44px;padding:0 20px;border-radius:22px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px/1 "Instrument Sans",system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button.gh,.tg{background:transparent;color:var(--ink)}
+.tg input{width:18px;height:18px;accent-color:var(--acc);margin:0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#clock{font-variant-numeric:tabular-nums;font-size:28px;font-weight:700;display:block;margin-top:22px}
+#clock small{font-size:15px;font-weight:400;color:var(--mut);margin-left:8px}
+.watch{width:min(100%,440px);aspect-ratio:1;margin:auto;border-radius:50%;padding:6.5%;background:radial-gradient(circle at 32% 22%,#5b5b5e,#1b1b1c 55%,#050505);box-shadow:0 24px 50px -22px #000a,inset 0 0 0 2px #6a6a6d;cursor:pointer}
+.watch canvas{width:100%;height:100%;border-radius:50%;display:block;image-rendering:pixelated;background:#000}
+.hint{text-align:center;color:var(--mut);font-size:14px;margin-top:12px}
+.strip canvas{width:100%;border-radius:12px;display:block;background:#aaaaaa}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:22px}
+.step canvas{width:100%;aspect-ratio:2/1;border-radius:12px;display:block;margin-bottom:12px}
+.step b{display:block;font-size:17px}
+.step span{color:var(--mut);font-size:15px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 40px;padding:0;margin:0;list-style:none}
+.notes li{border-top:1px solid var(--line);padding:14px 0}
+.notes b{display:block}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1px solid #0003}
+section+section{border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<section class="band">
+<div class="in hero">
+<div>
+<div class="watch" id="wrap" title="Tap to shuffle"><canvas id="w" width="260" height="260"></canvas></div>
+<div class="hint">Click the watch to tap it</div>
+</div>
+<div>
+<h1>Cellface: flat brightfield</h1>
+<p class="lead">Pebble Round 2, 24-hour time. Each minute, human fibroblasts crawl into seven-segment digits. No two cells have the same shape. In the settings you can stain the nuclei, cell bodies and mitochondria, each in a colour you pick, over the brightfield background. At each hour one of the round cells in the colon divides, and a tap on the watch sends every cell crawling off before they form the time again.</p>
+<span id="clock"></span>
+<div class="bar">
+<button id="next">Next minute</button>
+<button id="hour" class="gh">Next hour (division)</button>
+<button id="tap" class="gh">Tap (shuffle)</button>
+</div>
+<div class="bar">
+<label class="tg"><input type="checkbox" id="demo" checked> Fast demo (1 min = 6 s)</label>
+<label class="tg"><input type="checkbox" id="quant" checked> Watch palette</label>
+<button id="reseed" class="gh">New culture</button>
+</div>
+<div class="cfg">
+<h3>Watch settings <small>as on the phone's settings page</small></h3>
+<div id="rows"></div>
+<div class="pre"><span>Presets</span>
+<button class="gh sm" data-p="unstained">Unstained</button><button class="gh sm" data-p="dapi">DAPI</button><button class="gh sm" data-p="gfp">DAPI + GFP</button><button class="gh sm" data-p="mito">DAPI + mito</button><button class="gh sm" data-p="triple">All three</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="in">
+<h2>No two cells alike</h2>
+<p class="lead">Modelled on cultured fibroblasts: a compact body around the nucleus with concave sides that narrow into two to four long extensions. Many end in thin filaments or small frayed tips. Each cell gets its own extensions, body width, nucleus size and position, and one to three nucleoli, with granules around the nucleus. It keeps these as it moves. Cells crawling across the dish pull in their side extensions and filaments and grow them back once they settle.</p>
+<div class="strip"><canvas id="gal" width="1200" height="260"></canvas></div>
+</div>
+</section>
+
+<section class="band">
+<div class="in">
+<h2>Every minute: migration</h2>
+<div class="steps">
+<div class="step"><canvas id="m0" width="320" height="160"></canvas><b>Spread</b><span>At rest the cell lies stretched along its segment.</span></div>
+<div class="step"><canvas id="m1" width="320" height="160"></canvas><b>Retract and turn</b><span>It pulls in its branches, shortens and turns toward its new spot.</span></div>
+<div class="step"><canvas id="m2" width="320" height="160"></canvas><b>Crawl</b><span>A broad leading edge pulls it forward; the nucleus sits toward the back.</span></div>
+<div class="step"><canvas id="m3" width="320" height="160"></canvas><b>Spread again</b><span>It turns to match the segment and stretches back out to its own shape.</span></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="in">
+<h2>Every hour: a cell divides</h2>
+<div class="steps">
+<div class="step"><canvas id="d0" width="320" height="160"></canvas><b>Metaphase</b><span>The round cell in the colon swells, with its chromosomes lined up across the middle.</span></div>
+<div class="step"><canvas id="d1" width="320" height="160"></canvas><b>Anaphase</b><span>The chromosomes pull apart and the cell lengthens.</span></div>
+<div class="step"><canvas id="d2" width="320" height="160"></canvas><b>Cytokinesis</b><span>The cell pinches in the middle and splits into two daughter cells.</span></div>
+<div class="step"><canvas id="d3" width="320" height="160"></canvas><b>Daughter leaves</b><span>One daughter stays as the colon dot. The other flattens into a fibroblast and crawls to the edge. To keep the count steady, an old spare cell drifts out of view.</span></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="in">
+<h2>How it would work on the watch</h2>
+<ul class="notes">
+<li><b>Each cell is a few polygons</b>Each cell is a body oval plus two to four tapering extension polygons of 18 points each, and 1 px lines for filaments and frayed tips. All outlines are drawn first, then all fills on top, so only the outer edge shows. Then the nucleus and nucleoli.</li>
+<li><b>Moves once a minute, then stays still</b>About 2.5 s at 25 fps when the minute changes, then nothing is redrawn until the next one. Division adds about 3 s once an hour.</li>
+<li><b>Tap to shuffle</b>The accelerometer tap service starts a shuffle: cells crawl to random spots, then form the time again. That's about 5 s of drawing, only when you flick your wrist.</li>
+<li><b>Only the cells that need to move</b>New segments are matched to the nearest free cell, so going from 12:34 to 12:35 moves only a few cells. Spare cells wait at the rim.</li>
+<li><b>Stains</b><span class="sw" style="background:#0055ff"></span>BlueMoon DAPI nuclei with <span class="sw" style="background:#0000aa"></span>DukeBlue edges and nucleoli; <span class="sw" style="background:#55ff55"></span>ScreaminGreen GFP bodies with <span class="sw" style="background:#00aa00"></span>IslamicGreen edges. Each of nuclei, body and mitochondria gets its own colour picker in the phone settings (Clay), limited to the watch's 64 colours, with Off as a choice. Edge and nucleolus shades are worked out by darkening the chosen colour one step.</li>
+<li><b>Palette</b><span class="sw" style="background:#aaa"></span>LightGray field, <span class="sw" style="background:#fff"></span>White cytoplasm, <span class="sw" style="background:#555"></span>DarkGray membrane and nucleus, <span class="sw" style="background:#000"></span>Black nucleoli and chromosomes.</li>
+<li><b>Still open</b>Date shown as cells at the rim? How many spare cells (now 34 in total, 6 to 20 spare depending on the time)?</li>
+</ul>
+</div>
+</section>
+
+<script>
+{
+const P=260,C=130,PI=Math.PI,H=PI/2;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash.startsWith('#settled');
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ss=(e0,e1,x)=>{x=Math.min(1,Math.max(0,(x-e0)/(e1-e0)));return x*x*(3-2*x)};
+const wrap=d=>((d+PI)%(2*PI)+2*PI)%(2*PI)-PI;
+const aLerp=(a,b,t)=>a+wrap(b-a)*t;
+const flipNear=(a,ref)=>Math.abs(wrap(a-ref))>H?a+PI:a;
+const BF={bg:'#aaaaaa',body:'#ffffff',line:'#555555',nl:'#555555',nf:'#ffffff',dot:'#000000',gr:'#555555',deb:'#555555',chr:'#000000',rnd:'#ffffff'};
+const dk=h=>'#'+[1,3,5].map(i=>Math.max(0,parseInt(h.substr(i,2),16)-85).toString(16).padStart(2,'0')).join('');
+const lt=h=>'#'+[1,3,5].map(i=>Math.min(255,parseInt(h.substr(i,2),16)+85).toString(16).padStart(2,'0')).join('');
+const CFG=[
+ {k:'nuc',label:'Nuclei',opts:[['','Off'],['#0055ff','Blue (DAPI)'],['#00aaff','Cyan'],['#aa00ff','Violet'],['#ff00aa','Magenta']]},
+ {k:'body',label:'Cell body',opts:[['','Off'],['#55ff55','Green (GFP)'],['#ffff55','Yellow (YFP)'],['#ff5555','Red (mCherry)'],['#55ffff','Cyan (CFP)']]},
+ {k:'mito',label:'Mitochondria',opts:[['','Off'],['#ff0000','Red (MitoTracker)'],['#ff5500','Orange'],['#ff00ff','Magenta'],['#00ff00','Green']]}];
+const PRESETS={unstained:{nuc:'',body:'',mito:''},dapi:{nuc:'#0055ff',body:'',mito:''},gfp:{nuc:'#0055ff',body:'#55ff55',mito:''},triple:{nuc:'#0055ff',body:'#55ff55',mito:'#ff0000'},mito:{nuc:'#0055ff',body:'',mito:'#ff0000'}};
+let cfg=Object.assign({},PRESETS.unstained);
+let O=Object.assign({},BF);
+function setPal(){
+ O=Object.assign({},BF);
+ if(cfg.body)Object.assign(O,{body:cfg.body,line:dk(cfg.body),nf:cfg.body,nl:dk(cfg.body),gr:dk(cfg.body),dot:dk(dk(cfg.body)),rnd:lt(cfg.body)});
+ if(cfg.nuc)Object.assign(O,{nf:cfg.nuc,nl:dk(cfg.nuc),dot:dk(cfg.nuc),chr:cfg.nuc});
+ O.mito=cfg.mito;
+}
+const BASE_L=48,BASE_W=11,N_CELLS=34;
+
+const SEG={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgedc',7:'abc',8:'abcdefg',9:'abcdfg'};
+function segT(str){
+ const xs=[46,95,165,214],w=34,h=76,T=[];
+ for(let k=0;k<4;k++){
+  const d=str[k],cx=xs[k],cy=C;
+  const s={a:[cx,cy-h/2,0,w],b:[cx+w/2,cy-h/4,H,h/2],c:[cx+w/2,cy+h/4,H,h/2],d:[cx,cy+h/2,0,w],e:[cx-w/2,cy+h/4,H,h/2],f:[cx-w/2,cy-h/4,H,h/2],g:[cx,cy,0,w]};
+  for(const q of SEG[d]){const[x,y,a,len]=s[q],j=Math.sin(k*12.9+q.charCodeAt(0)*78.2)*43758.5%1;T.push({x:x+j*1.5,y:y-j,a:a+j*0.09,L:len*1.36,W:BASE_W})}
+ }
+ return T;
+}
+
+function makeProc(role){
+ const side=role==='side';
+ return{role,ang:side?(Math.random()<.5?1:-1)*rnd(.7,2.4):(role==='rear'?PI:0)+rnd(-.12,.12),
+  lenK:side?rnd(.25,.55):rnd(.88,1.1),hbK:side?rnd(.2,.4):rnd(.65,1),k:rnd(1.5,3),bend:rnd(-1,1),
+  fil:Math.random()<(side?.8:.6)?rnd(4,side?14:10):0,filA:rnd(-.35,.35),fray:Math.random()*4|0,fs:rnd(0,6)};
+}
+function makeCell(L,W,x,y){
+ const r=rnd(10,112),t=rnd(0,2*PI),procs=[makeProc('front'),makeProc('rear')];
+ if(Math.random()<.55)procs.push(makeProc('side'));
+ if(Math.random()<.22)procs.push(makeProc('side'));
+ return{x:x??C+r*Math.cos(t),y:y??C+r*Math.sin(t),a:rnd(0,PI),L,W,m:0,procs,
+  lk:rnd(.88,1.12),wk:rnd(.8,1.35),bodyK:rnd(.85,1.25),
+  nk:rnd(.8,1.2),nar:rnd(.5,.75),noff:rnd(-.15,.1),nn:1+(Math.random()*3|0),
+  gr:Array.from({length:3+(Math.random()*5|0)},()=>[rnd(-1,1),rnd(-1,1)]),
+  mt:Array.from({length:9+(Math.random()*8|0)},()=>{const u=rnd(-1,1);return[u*Math.abs(u)**0.3,rnd(-.75,.75),rnd(-.6,.6)]}),free:true,an:null};
+}
+/* cell = body ellipse + tapering processes (concave sides) + 1px filaments and frayed tips */
+function geom(c){
+ const L=c.L*c.lk,W=c.W*c.wk,m=c.m,ca=Math.cos(c.a),sa=Math.sin(c.a);
+ const T=(x,y)=>[c.x+x*ca-y*sa,c.y+x*sa+y*ca];
+ const polys=[],lines=[];
+ for(const p of c.procs){
+  let len=L/2*p.lenK,hb=W/2*p.hbK,k=p.k;
+  if(p.role==='front'){len=lerp(len,L*0.34,m);hb=lerp(hb,W*0.85,m);k=lerp(k,0.45,m)}
+  else if(p.role==='rear'){len*=1+0.15*m;hb*=1-0.4*m}
+  else{len*=1-m;hb*=1-m}
+  if(len<2)continue;
+  const da=Math.cos(p.ang),db=Math.sin(p.ang),nx=-db,ny=da,N=8,A=[],B=[];
+  for(let i=0;i<=N;i++){
+   const t=i/N,w=hb*Math.pow(1-t,k)+0.5,bo=p.bend*Math.sin(PI*t)*len*0.12;
+   const px=da*len*t+nx*bo,py=db*len*t+ny*bo;
+   A.push(T(px+nx*w,py+ny*w));B.push(T(px-nx*w,py-ny*w));
+  }
+  polys.push(A.concat(B.reverse()));
+  const tx=da*len,ty=db*len,q=1-m;
+  if(p.fil*q>1){const fa=p.ang+p.filA,fl=p.fil*q;lines.push([T(tx,ty),T(tx+Math.cos(fa)*fl,ty+Math.sin(fa)*fl)])}
+  if(m<.5)for(let f=0;f<p.fray;f++){const fa=p.ang+(f-(p.fray-1)/2)*0.65+Math.sin(p.fs+f)*0.2,fl=2+(f*3+(p.fs|0))%3;lines.push([T(tx,ty),T(tx+Math.cos(fa)*fl,ty+Math.sin(fa)*fl)])}
+ }
+ return{polys,lines,brx:Math.max(3,L*0.16*c.bodyK)*(1+0.2*m),bry:W/2*(1+0.3*m)};
+}
+function poly(pts){const p=new Path2D();pts.forEach(([x,y],i)=>i?p.lineTo(x,y):p.moveTo(x,y));p.closePath();return p}
+
+function drawCell(g,c){
+ const G=geom(c),body=new Path2D(),ps=G.polys.map(poly);
+ body.ellipse(c.x,c.y,G.brx,G.bry,c.a,0,2*PI);
+ g.lineJoin='round';g.lineCap='round';g.strokeStyle=O.line;
+ g.lineWidth=1;for(const[a,b]of G.lines){g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}
+ g.lineWidth=2.4;g.stroke(body);for(const p of ps)g.stroke(p);
+ g.fillStyle=O.body;g.fill(body);for(const p of ps)g.fill(p);
+ const ca=Math.cos(c.a),sa=Math.sin(c.a),ns=lerp(c.noff,-0.3,c.m)*c.L/2;
+ const nx=c.x+ca*ns,ny=c.y+sa*ns,rx=Math.max(2.4,c.L*0.13*c.nk),ry=Math.max(1.6,Math.min(G.bry*0.72,rx*c.nar));
+ if(rx>3){g.beginPath();g.ellipse(nx,ny,rx,ry,c.a,0,2*PI);g.fillStyle=O.nf;g.fill();g.lineWidth=1;g.strokeStyle=O.nl;g.stroke()}
+ g.fillStyle=O.dot;
+ for(const f of[[0],[-0.35,0.3],[-0.4,0.05,0.4]][c.nn-1]){g.beginPath();g.arc(nx+ca*rx*f,ny+sa*rx*f+(f>0?0.5:-0.5),rx>3?1.1:0.8,0,2*PI);g.fill()}
+ if(O.mito){g.strokeStyle=O.mito;g.lineWidth=1.1;g.lineCap='round';const mu=G.brx+c.L*0.12;
+  for(const[u,v,ja]of c.mt){const lx=u*mu,ly=v*G.bry*(1-Math.abs(u)*0.45),x=c.x+lx*ca-ly*sa,y=c.y+lx*sa+ly*ca,da=c.a+ja;
+   g.beginPath();g.moveTo(x-Math.cos(da)*1.3,y-Math.sin(da)*1.3);g.lineTo(x+Math.cos(da)*1.3,y+Math.sin(da)*1.3);g.stroke()}
+  if(rx>3){g.beginPath();g.ellipse(nx,ny,rx,ry,c.a,0,2*PI);g.fillStyle=O.nf;g.fill();g.lineWidth=1;g.strokeStyle=O.nl;g.stroke();
+   g.fillStyle=O.dot;for(const f of[[0],[-0.35,0.3],[-0.4,0.05,0.4]][c.nn-1]){g.beginPath();g.arc(nx+ca*rx*f,ny+sa*rx*f+(f>0?0.5:-0.5),1.1,0,2*PI);g.fill()}}
+  return}
+ g.fillStyle=O.gr;
+ if(rx>3)for(const[u,v]of c.gr){const dx=(rx+1.5+Math.abs(u)*3)*(u>0?1:-1);g.fillRect(nx+ca*dx-sa*v*ry*1.2,ny+sa*dx+ca*v*ry*1.2,1,1)}
+}
+
+/* rounded mitotic cell; u: 0 metaphase -> 1 split; half: draw only daughter A returning home */
+function drawMitosis(g,x,y,ang,u,half){
+ const grow=ss(0,.3,u),sep=ss(.3,.68,u),back=half?ss(.72,1,u):0;
+ const r0=6.5+grow*1.2,rd=lerp(r0,r0*0.8,sep);
+ const d=sep*rd*2.05;
+ g.save();g.translate(x,y);g.rotate(ang);
+ const cs=half?[[-d/2*(1-back),lerp(rd,6.5,back)]]:[[-d/2,rd],[d/2,rd]];
+ g.lineWidth=1.4;g.strokeStyle=O.line;g.fillStyle=O.rnd;
+ for(const[cx,r]of cs){g.beginPath();g.arc(cx,0,r,0,2*PI);g.stroke()}
+ for(const[cx,r]of cs){g.beginPath();g.arc(cx,0,r-0.5,0,2*PI);g.fill()}
+ if(O.mito){g.fillStyle=O.mito;for(const[cx,r]of cs)for(let i=0;i<7;i++){const t=i*0.9+cx;g.fillRect(cx+Math.cos(t)*(r-2.2)-0.5,Math.sin(t)*(r-2.2)-0.5,1.2,1.2)}}
+ g.fillStyle=O.chr;
+ if(half){const[cx]=cs[0];g.fillRect(cx-0.75,-3,1.5,6);g.fillRect(cx-2,-1,1,2);g.fillRect(cx+1,-1,1,2)}
+ else if(sep<0.05){g.fillRect(-0.75,-3.5,1.5,7);g.fillRect(-2,-1.2,1,2.4);g.fillRect(1,-1.2,1,2.4)}
+ else{const o=lerp(0,d/2+rd*0.1,ss(.3,.6,u));for(const sx of[-1,1]){const bw=lerp(1.5,2.2,sep);g.fillRect(sx*o-bw/2,-3*(1-sep*0.3),bw,6*(1-sep*0.3))}}
+ g.restore();
+}
+
+class Face{
+ constructor(id){
+  this.cv=document.getElementById(id);this.g=this.cv.getContext('2d',{willReadFrequently:true});
+  this.deb=Array.from({length:46},()=>{const r=Math.sqrt(Math.random())*124,t=rnd(0,2*PI);return[C+r*Math.cos(t),C+r*Math.sin(t),Math.random()<.25?2:1]});
+  this.blur=Array.from({length:6},()=>{const r=rnd(30,110),t=rnd(0,2*PI);return[C+r*Math.cos(t),C+r*Math.sin(t),rnd(5,10)]});
+  this.colon=[{x:C,y:C-14,ang:-H},{x:C,y:C+14,ang:H}];
+  this.mit=null;this.reform=0;this.str='';this.which=0;
+  this.scatter();
+ }
+ scatter(){this.cells=Array.from({length:N_CELLS},()=>makeCell(BASE_L,BASE_W))}
+ live(){return this.cells.filter(c=>!c.dying)}
+ freeSpot(c,taken){
+  let best=null,bd=-1;const t0=Math.atan2(c.y-C,c.x-C);
+  for(let i=0;i<14;i++){
+   let t=t0+rnd(-0.8,0.8);
+   if(Math.abs(Math.sin(t))<0.6)t=Math.sin(t)>=0?rnd(0.7,2.44):rnd(-2.44,-0.7);
+   const r=rnd(96,114),x=C+r*Math.cos(t),y=C+r*Math.sin(t);
+   let d=1e9;for(const q of taken)d=Math.min(d,(q.x-x)**2+(q.y-y)**2);
+   if(d>bd){bd=d;best={x,y,a:t+H+rnd(-0.5,0.5),L:BASE_L*0.9,W:BASE_W}}
+  }
+  taken.push(best);return best;
+ }
+ takenHomes(){return this.live().filter(c=>c.free&&c.home).map(c=>c.home)}
+ setTime(str,now){
+  this.str=str;
+  const T=segT(str),cs=this.live(),pairs=[];
+  cs.forEach((c,i)=>T.forEach((t,j)=>pairs.push([(c.x-t.x)**2+(c.y-t.y)**2,i,j])));
+  pairs.sort((a,b)=>a[0]-b[0]);
+  const ci=new Set(),tj=new Set();
+  for(const[,i,j]of pairs){if(ci.has(i)||tj.has(j))continue;ci.add(i);tj.add(j);cs[i].free=false;cs[i].home=null;this.go(cs[i],T[j],now)}
+  const taken=this.takenHomes();
+  cs.forEach((c,i)=>{if(ci.has(i)||(c.free&&c.home))return;c.free=true;c.home=this.freeSpot(c,taken);this.go(c,c.home,now)});
+ }
+ shuffle(now){
+  for(const c of this.live()){c.free=false;c.home=null;const r=Math.sqrt(Math.random())*112,t=rnd(0,2*PI);
+   this.go(c,{x:C+r*Math.cos(t),y:C+r*Math.sin(t),a:rnd(0,PI),L:BASE_L*rnd(.8,1),W:BASE_W},now)}
+  this.reform=now+(RM?0:2900);
+ }
+ divide(now){this.mit={t0:now,dur:RM?1:3400,k:this.which,spawned:false};this.which^=1}
+ go(c,t,now){
+  const dx=t.x-c.x,dy=t.y-c.y,dist=Math.hypot(dx,dy);
+  if(dist<0.5&&Math.abs(wrap(2*(t.a-c.a)))<0.01){c.an=null;return}
+  const tr=Math.atan2(dy,dx);
+  c.an={x0:c.x,y0:c.y,a0:flipNear(c.a,tr),L0:c.L,W0:c.W,x1:t.x,y1:t.y,a1:flipNear(t.a,tr),L1:t.L,W1:t.W,tr,
+   t0:now+(RM?0:rnd(0,650)),dur:RM?1:Math.min(2600,900+dist*10),wob:rnd(-1,1)*Math.min(10,dist*0.15),ms:Math.min(1,dist/22)};
+ }
+ step(now){
+  if(this.reform&&now>=this.reform){this.reform=0;this.setTime(this.str,now)}
+  const mt=this.mit;
+  if(mt){
+   const u=Math.min(1,(now-mt.t0)/mt.dur);
+   if(u>=0.72&&!mt.spawned){
+    mt.spawned=true;const cp=this.colon[mt.k];
+    const nc=makeCell(BASE_L,BASE_W,cp.x+Math.cos(cp.ang)*7,cp.y+Math.sin(cp.ang)*7);
+    nc.a=cp.ang;nc.L=13;nc.W=12;nc.free=true;
+    const taken=this.takenHomes();nc.home=this.freeSpot(nc,taken);this.go(nc,nc.home,now);
+    const spare=this.live().filter(c=>c.free&&c.home);
+    if(spare.length){const old=spare[Math.random()*spare.length|0],t=Math.atan2(old.y-C,old.x-C);
+     old.dying=true;this.go(old,{x:C+175*Math.cos(t),y:C+175*Math.sin(t),a:t,L:old.L,W:old.W},now)}
+    this.cells.push(nc);
+   }
+   if(u>=1)this.mit=null;
+  }
+  for(const c of this.cells){
+   const a=c.an;if(!a)continue;
+   const u=Math.min(1,Math.max(0,(now-a.t0)/a.dur));
+   const m=ss(0,.22,u)*(1-ss(.78,1,u))*a.ms,v=ss(.12,.88,u);
+   const px=-Math.sin(a.tr),py=Math.cos(a.tr),w=a.wob*Math.sin(PI*v);
+   c.x=lerp(a.x0,a.x1,v)+px*w;c.y=lerp(a.y0,a.y1,v)+py*w;
+   c.a=u<.5?aLerp(a.a0,a.tr,ss(0,.22,u)):aLerp(a.tr,a.a1,ss(.78,1,u));
+   c.L=lerp(a.L0,a.L1,v)*(1-0.28*m);c.W=lerp(a.W0,a.W1,v)*(1+0.35*m);c.m=m;
+   if(u>=1){c.an=null;c.m=0;c.x=a.x1;c.y=a.y1;c.a=a.a1;c.L=a.L1;c.W=a.W1}
+  }
+  this.cells=this.cells.filter(c=>!(c.dying&&!c.an));
+ }
+ draw(q,now){
+  const g=this.g;
+  g.fillStyle=O.bg;g.fillRect(0,0,P,P);
+  g.lineWidth=1;g.strokeStyle='#b4b4b4';
+  for(const[x,y,r]of this.blur){g.beginPath();g.arc(x,y,r,0,2*PI);g.stroke()}
+  g.fillStyle=O.deb;for(const[x,y,s]of this.deb)g.fillRect(x|0,y|0,s,s);
+  const sorted=[...this.cells].sort((a,b)=>(b.free-a.free)||((a.an?1:0)-(b.an?1:0)));
+  for(const c of sorted)drawCell(g,c);
+  this.colon.forEach((cp,k)=>{
+   const mt=this.mit;
+   if(mt&&mt.k===k){const u=Math.min(1,(now-mt.t0)/mt.dur);drawMitosis(g,cp.x,cp.y,cp.ang,u,u>=0.72)}
+   else drawMitosis(g,cp.x,cp.y,cp.ang,0,false);
+  });
+  g.beginPath();g.arc(C,C,131,0,2*PI);g.lineWidth=3;g.strokeStyle='#555555';g.stroke();
+  if(q){const im=g.getImageData(0,0,P,P),d=im.data;for(let i=0;i<d.length;i+=4){d[i]=Math.round(d[i]/85)*85;d[i+1]=Math.round(d[i+1]/85)*85;d[i+2]=Math.round(d[i+2]/85)*85}g.putImageData(im,0,0)}
+ }
+}
+
+const $=i=>document.getElementById(i);
+const face=new Face('w');
+let sim=new Date(),lastTick=performance.now(),shown='';
+const fmt=d=>String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0');
+function setAll(now){
+ const s=fmt(sim),hourChanged=shown&&s.slice(0,2)!==shown.slice(0,2);
+ shown=s;$('clock').innerHTML=s.slice(0,2)+':'+s.slice(2)+'<small>shown on the watch</small>';
+ face.setTime(s,now);if(hourChanged)face.divide(now);
+}
+function advance(ms){sim=new Date(sim.getTime()+ms);lastTick=performance.now();setAll(performance.now())}
+$('next').onclick=()=>advance(60000);
+$('hour').onclick=()=>{const t=new Date(sim);t.setHours(t.getHours()+1,0,0,0);advance(t-sim)};
+const tap=()=>{lastTick=performance.now();face.shuffle(performance.now())};
+$('tap').onclick=tap;$('wrap').onclick=tap;
+$('reseed').onclick=()=>{face.scatter();setAll(performance.now())};
+$('demo').onchange=()=>{if(!$('demo').checked){sim=new Date();setAll(performance.now())}lastTick=performance.now()};
+if(RM)$('demo').checked=false;
+setAll(performance.now());
+
+function frame(now){
+ if($('demo').checked){if(now-lastTick>6000)advance(60000)}
+ else{const r=new Date();if(fmt(r)!==shown){sim=r;setAll(now)}}
+ face.step(now);face.draw($('quant').checked,now);
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* gallery + stage strips, redrawn when the stain changes */
+const galCells=Array.from({length:8},(_,i)=>{const c=makeCell(BASE_L*1.25,BASE_W*1.2,40+i*74,i%2?82:48);c.a=H+rnd(-0.35,0.35)+(i%3===0?0.5:0);return c});
+const demo=makeCell(96,20,80,40);demo.procs=[makeProc('front'),makeProc('rear'),makeProc('side')];Object.assign(demo,{lk:1,wk:1,nn:2});
+const leaver=makeCell(40,12,118,40);Object.assign(leaver,{a:0,m:0.8,nn:2});
+const at=o=>Object.assign({},demo,o);
+const arrow=g=>{g.strokeStyle='#555555';g.lineWidth=1.5;g.beginPath();g.moveTo(140,40);g.lineTo(152,40);g.lineTo(147,36);g.moveTo(152,40);g.lineTo(147,44);g.stroke()};
+const big=(g,u,half)=>{g.save();g.translate(80,40);g.scale(3,3);drawMitosis(g,0,0,0,u,half);g.restore()};
+const stage=(id,f)=>{const g=$(id).getContext('2d');g.setTransform(2,0,0,2,0,0);g.fillStyle=O.bg;g.fillRect(0,0,160,80);f(g)};
+function statics(){
+ {const g=$('gal').getContext('2d');g.setTransform(2,0,0,2,0,0);g.fillStyle=O.bg;g.fillRect(0,0,600,130);galCells.forEach(c=>drawCell(g,c))}
+ stage('m0',g=>drawCell(g,at({a:0.15,m:0})));
+ stage('m1',g=>drawCell(g,at({a:-0.5,L:72,W:26,m:0.5})));
+ stage('m2',g=>{g.strokeStyle='#555555';g.lineWidth=1.5;g.setLineDash([3,4]);g.beginPath();g.moveTo(8,40);g.lineTo(40,40);g.stroke();g.setLineDash([]);arrow(g);drawCell(g,at({x:86,a:0,L:70,W:26,m:1}))});
+ stage('m3',g=>{g.strokeStyle='#888888';g.lineWidth=1;g.setLineDash([2,3]);g.strokeRect(24,30,112,20);g.setLineDash([]);drawCell(g,at({a:0,m:0}))});
+ stage('d0',g=>big(g,0.25,false));
+ stage('d1',g=>big(g,0.5,false));
+ stage('d2',g=>big(g,0.68,false));
+ stage('d3',g=>{big(g,0.8,true);drawCell(g,leaver);arrow(g)});
+}
+$('rows').innerHTML=CFG.map(r=>`<div class="row" role="radiogroup" aria-label="${r.label}"><b>${r.label}</b>`+r.opts.map(([v,n],i)=>`<label class="opt" title="${n}"><input type="radio" name="${r.k}" id="${r.k}${i}" value="${v}" aria-label="${n}"><span class="${v?'':'off'}" style="${v?'background:'+v:''}"></span></label>`).join('')+`</div>`).join('');
+const sync=()=>{for(const r of CFG)for(const el of document.getElementsByName(r.k))el.checked=el.value===cfg[r.k]};
+const apply=()=>{setPal();statics();sync()};
+document.addEventListener('change',e=>{if(e.target.type==='radio'){cfg[e.target.name]=e.target.value;apply()}});
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{cfg=Object.assign({},PRESETS[b.dataset.p]);apply()});
+{const h=location.hash.split('-')[1];if(PRESETS[h])cfg=Object.assign({},PRESETS[h])}
+apply();
+}
+</script>
+</body>
+</html>

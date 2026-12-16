@@ -1,0 +1,26 @@
+{
+  "name": "cellface",
+  "author": "vitoz",
+  "version": "1.0.0",
+  "keywords": ["pebble-app"],
+  "private": true,
+  "dependencies": {
+    "@rebble/clay": "^1.1.0"
+  },
+  "pebble": {
+    "displayName": "Cellface",
+    "uuid": "dbfd6b84-e047-4bf7-b278-25139e61521d",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "targetPlatforms": ["gabbro"],
+    "watchapp": {
+      "watchface": true
+    },
+    "capabilities": ["configurable"],
+    "usesPermissions": [],
+    "messageKeys": ["NucOn", "NucColor", "BodyOn", "BodyColor", "MitoOn", "MitoColor"],
+    "resources": {
+      "media": []
+    }
+  }
+}
